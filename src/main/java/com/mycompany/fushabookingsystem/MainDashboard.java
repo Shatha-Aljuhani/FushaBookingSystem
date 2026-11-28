@@ -29,27 +29,27 @@ public class MainDashboard extends javax.swing.JFrame {
     private void initComponents() {
 
         headerPanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
+        lblPageTitle = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         lblWelcome = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         cardManageSpaces = new javax.swing.JPanel();
         lblManageSpaces = new javax.swing.JLabel();
         lblManageSpacesDesc = new javax.swing.JLabel();
-        jButton3 = new javax.swing.JButton();
+        btnManageSpaces = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         lblNewBooking = new javax.swing.JLabel();
         lblNewBookingDesc = new javax.swing.JLabel();
-        jButton4 = new javax.swing.JButton();
+        btnNewBooking = new javax.swing.JButton();
         cardManageBookings = new javax.swing.JPanel();
         lblManageBookings = new javax.swing.JLabel();
         lblManageBookingsDesc = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        btnManageBookings = new javax.swing.JButton();
         cardReports = new javax.swing.JPanel();
         lblReports = new javax.swing.JLabel();
         lblReportsDesc = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        btnOpenReports = new javax.swing.JButton();
         btnLogout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -57,13 +57,13 @@ public class MainDashboard extends javax.swing.JFrame {
 
         headerPanel.setBackground(new java.awt.Color(48, 68, 125));
 
-        jLabel1.setFont(new java.awt.Font("Algerian", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("FUSHA");
+        lblLogo.setFont(new java.awt.Font("Algerian", 1, 24)); // NOI18N
+        lblLogo.setForeground(new java.awt.Color(255, 255, 255));
+        lblLogo.setText("FUSHA");
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel2.setText("لوحة التحكم");
+        lblPageTitle.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblPageTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblPageTitle.setText("لوحة التحكم");
 
         javax.swing.GroupLayout headerPanelLayout = new javax.swing.GroupLayout(headerPanel);
         headerPanel.setLayout(headerPanelLayout);
@@ -73,19 +73,19 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headerPanelLayout.createSequentialGroup()
-                        .addComponent(jLabel2)
+                        .addComponent(lblPageTitle)
                         .addGap(54, 54, 54))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, headerPanelLayout.createSequentialGroup()
-                        .addComponent(jLabel1)
+                        .addComponent(lblLogo)
                         .addGap(74, 74, 74))))
         );
         headerPanelLayout.setVerticalGroup(
             headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(headerPanelLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
-                .addComponent(jLabel1)
+                .addComponent(lblLogo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel2)
+                .addComponent(lblPageTitle)
                 .addContainerGap(9, Short.MAX_VALUE))
         );
 
@@ -105,7 +105,7 @@ public class MainDashboard extends javax.swing.JFrame {
         lblManageSpacesDesc.setForeground(new java.awt.Color(255, 255, 255));
         lblManageSpacesDesc.setText("إضافة وتعديل وحذف اماكن المذاكرة");
 
-        jButton3.setText("اضغط هنا");
+        btnManageSpaces.setText("اضغط هنا");
 
         javax.swing.GroupLayout cardManageSpacesLayout = new javax.swing.GroupLayout(cardManageSpaces);
         cardManageSpaces.setLayout(cardManageSpacesLayout);
@@ -120,7 +120,7 @@ public class MainDashboard extends javax.swing.JFrame {
                             .addComponent(lblManageSpacesDesc, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardManageSpacesLayout.createSequentialGroup()
-                        .addComponent(jButton3)
+                        .addComponent(btnManageSpaces)
                         .addGap(15, 15, 15))))
         );
         cardManageSpacesLayout.setVerticalGroup(
@@ -131,7 +131,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblManageSpacesDesc)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton3)
+                .addComponent(btnManageSpaces)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -145,7 +145,8 @@ public class MainDashboard extends javax.swing.JFrame {
         lblNewBookingDesc.setForeground(new java.awt.Color(255, 255, 255));
         lblNewBookingDesc.setText("إنشاء حجز جديد للطالبة وتحديد المكان والوقت");
 
-        jButton4.setText("اضغط هنا");
+        btnNewBooking.setText("اضغط هنا");
+        btnNewBooking.addActionListener(this::btnNewBookingActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -158,7 +159,7 @@ public class MainDashboard extends javax.swing.JFrame {
                         .addComponent(lblNewBooking)
                         .addGap(12, 12, 12))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                        .addComponent(jButton4)
+                        .addComponent(btnNewBooking)
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addComponent(lblNewBookingDesc)
@@ -172,7 +173,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblNewBookingDesc)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton4)
+                .addComponent(btnNewBooking)
                 .addContainerGap())
         );
 
@@ -185,7 +186,7 @@ public class MainDashboard extends javax.swing.JFrame {
         lblManageBookingsDesc.setForeground(new java.awt.Color(255, 255, 255));
         lblManageBookingsDesc.setText("البحث عن الحجوزات ومراجعتها وتعديلها أو إلغاؤها");
 
-        jButton1.setText("اضغط هنا");
+        btnManageBookings.setText("اضغط هنا");
 
         javax.swing.GroupLayout cardManageBookingsLayout = new javax.swing.GroupLayout(cardManageBookings);
         cardManageBookings.setLayout(cardManageBookingsLayout);
@@ -200,7 +201,7 @@ public class MainDashboard extends javax.swing.JFrame {
                             .addComponent(lblManageBookings, javax.swing.GroupLayout.Alignment.TRAILING))
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardManageBookingsLayout.createSequentialGroup()
-                        .addComponent(jButton1)
+                        .addComponent(btnManageBookings)
                         .addGap(19, 19, 19))))
         );
         cardManageBookingsLayout.setVerticalGroup(
@@ -211,7 +212,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblManageBookingsDesc)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton1)
+                .addComponent(btnManageBookings)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -224,7 +225,7 @@ public class MainDashboard extends javax.swing.JFrame {
         lblReportsDesc.setForeground(new java.awt.Color(255, 255, 255));
         lblReportsDesc.setText("عرض إحصائيات الحجوزات وتحليل استخدام أماكن المذاكرة");
 
-        jButton2.setText("اضغط هنا");
+        btnOpenReports.setText("اضغط هنا");
 
         javax.swing.GroupLayout cardReportsLayout = new javax.swing.GroupLayout(cardReports);
         cardReports.setLayout(cardReportsLayout);
@@ -239,7 +240,7 @@ public class MainDashboard extends javax.swing.JFrame {
                             .addComponent(lblReportsDesc, javax.swing.GroupLayout.Alignment.TRAILING))
                         .addContainerGap())
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardReportsLayout.createSequentialGroup()
-                        .addComponent(jButton2)
+                        .addComponent(btnOpenReports)
                         .addGap(16, 16, 16))))
         );
         cardReportsLayout.setVerticalGroup(
@@ -250,7 +251,7 @@ public class MainDashboard extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblReportsDesc)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton2)
+                .addComponent(btnOpenReports)
                 .addContainerGap(8, Short.MAX_VALUE))
         );
 
@@ -332,6 +333,10 @@ public class MainDashboard extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnLogoutActionPerformed
 
+    private void btnNewBookingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNewBookingActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnNewBookingActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -359,25 +364,25 @@ public class MainDashboard extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnManageBookings;
+    private javax.swing.JButton btnManageSpaces;
+    private javax.swing.JButton btnNewBooking;
+    private javax.swing.JButton btnOpenReports;
     private javax.swing.JPanel cardManageBookings;
     private javax.swing.JPanel cardManageSpaces;
     private javax.swing.JPanel cardReports;
     private javax.swing.JPanel headerPanel;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblManageBookings;
     private javax.swing.JLabel lblManageBookingsDesc;
     private javax.swing.JLabel lblManageSpaces;
     private javax.swing.JLabel lblManageSpacesDesc;
     private javax.swing.JLabel lblNewBooking;
     private javax.swing.JLabel lblNewBookingDesc;
+    private javax.swing.JLabel lblPageTitle;
     private javax.swing.JLabel lblReports;
     private javax.swing.JLabel lblReportsDesc;
     private javax.swing.JLabel lblWelcome;

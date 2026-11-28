@@ -80,6 +80,7 @@ public class ManageReservationsFrame extends javax.swing.JFrame {
                 .addGap(23, 23, 23))
         );
 
+        txtSearch.setHorizontalAlignment(javax.swing.JTextField.RIGHT);
         txtSearch.setText("البحث عن حجز");
         txtSearch.addActionListener(this::txtSearchActionPerformed);
 
@@ -93,7 +94,7 @@ public class ManageReservationsFrame extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "رقم الحجز", "الرقم الجامعي", "اسم الطالبة", "المكان", "التاريخ", "وقت البداية ", "وقت النهاية", "الحالة"
+                "رقم الحجز", "الرقم الجامعي", "اسم الطالبة", "المكان ", "التاريخ", "وقت البداية ", "وقت النهاية", "الحالة"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -161,10 +162,10 @@ public class ManageReservationsFrame extends javax.swing.JFrame {
                 .addGap(28, 28, 28)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 304, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addGroup(mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnCancelBooking, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEditBooking, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnViewBooking, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnEditBooking, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnViewBooking, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCancelBooking, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(30, 30, 30)
                 .addComponent(btnBackHome, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 41, Short.MAX_VALUE))
