@@ -69,12 +69,12 @@ public class Loginframe extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(245, 250, 255));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(48, 49, 145));
+        jLabel1.setForeground(new java.awt.Color(0, 51, 102));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("فُسحة");
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(48, 59, 145));
+        jLabel2.setForeground(new java.awt.Color(0, 51, 102));
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("نظام حجز اماكن المذاكرة");
 
@@ -92,7 +92,7 @@ public class Loginframe extends javax.swing.JFrame {
 
         txtPassword.setText("jPasswordField1");
 
-        btnLogin.setBackground(new java.awt.Color(32, 163, 166));
+        btnLogin.setBackground(new java.awt.Color(0, 102, 102));
         btnLogin.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnLogin.setForeground(new java.awt.Color(255, 255, 255));
         btnLogin.setText("تسجيل الدخول");
