@@ -41,7 +41,7 @@ public class Loginframe extends javax.swing.JFrame {
 
      setSize(750, 500);
     setResizable(false);
-    setLocationRelativeTo(null);
+    setLocation(0, 0);
 }
 
     /**

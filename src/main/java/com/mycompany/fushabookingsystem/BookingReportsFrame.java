@@ -36,16 +36,31 @@ public class BookingReportsFrame extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
+        btnGenerateReport = new javax.swing.JButton();
+        cmbDateRange = new javax.swing.JComboBox<>();
+        txtStartDate = new javax.swing.JTextField();
+        txtEndDate = new javax.swing.JTextField();
         cardTotalBookings = new javax.swing.JPanel();
         lblTotalTitle = new javax.swing.JLabel();
         lblTotalBookings = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
-        jPanel5 = new javax.swing.JPanel();
+        cardCancelledBookings = new javax.swing.JPanel();
+        lblCancelledTitle = new javax.swing.JLabel();
+        lblCancelledBookings = new javax.swing.JLabel();
+        cardCompletedBookings = new javax.swing.JPanel();
+        lblCompletedTitle = new javax.swing.JLabel();
+        lblCompletedBookings = new javax.swing.JLabel();
+        cardActiveBookings = new javax.swing.JPanel();
+        lblActiveTitle = new javax.swing.JLabel();
+        lblActiveBookings = new javax.swing.JLabel();
+        panelMonthlyChart = new javax.swing.JPanel();
+        lblMonthlyChartTitle = new javax.swing.JLabel();
+        panelStatusChart = new javax.swing.JPanel();
+        lblStatusChartTitle = new javax.swing.JLabel();
+        lblMostUsedTitle = new javax.swing.JLabel();
+        spMostUsedSpaces = new javax.swing.JScrollPane();
+        tblMostUsedSpaces = new javax.swing.JTable();
+        btnBackHome = new javax.swing.JButton();
+        btnExportPDF = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -104,14 +119,14 @@ public class BookingReportsFrame extends javax.swing.JFrame {
         jLabel6.setForeground(new java.awt.Color(0, 51, 102));
         jLabel6.setText("الى تاريخ");
 
-        jButton1.setBackground(new java.awt.Color(0, 102, 102));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("إنشاء التقرير");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnGenerateReport.setBackground(new java.awt.Color(0, 102, 102));
+        btnGenerateReport.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnGenerateReport.setForeground(new java.awt.Color(255, 255, 255));
+        btnGenerateReport.setText("إنشاء التقرير");
+        btnGenerateReport.addActionListener(this::btnGenerateReportActionPerformed);
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "جميع الفترات ", " " }));
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        cmbDateRange.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "جميع الفترات ", " " }));
+        cmbDateRange.addActionListener(this::cmbDateRangeActionPerformed);
 
         cardTotalBookings.setBackground(new java.awt.Color(0, 51, 102));
 
@@ -129,122 +144,298 @@ public class BookingReportsFrame extends javax.swing.JFrame {
         cardTotalBookingsLayout.setHorizontalGroup(
             cardTotalBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(cardTotalBookingsLayout.createSequentialGroup()
-                .addGroup(cardTotalBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(cardTotalBookingsLayout.createSequentialGroup()
-                        .addGap(22, 22, 22)
-                        .addComponent(lblTotalTitle))
-                    .addGroup(cardTotalBookingsLayout.createSequentialGroup()
-                        .addGap(51, 51, 51)
-                        .addComponent(lblTotalBookings, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(22, 22, 22)
+                .addComponent(lblTotalTitle)
                 .addContainerGap(25, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardTotalBookingsLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblTotalBookings, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(49, 49, 49))
         );
         cardTotalBookingsLayout.setVerticalGroup(
             cardTotalBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(cardTotalBookingsLayout.createSequentialGroup()
-                .addContainerGap(23, Short.MAX_VALUE)
+                .addContainerGap(17, Short.MAX_VALUE)
                 .addComponent(lblTotalTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblTotalBookings)
-                .addGap(21, 21, 21))
+                .addGap(27, 27, 27))
         );
 
-        jPanel3.setBackground(new java.awt.Color(153, 204, 255));
+        cardCancelledBookings.setBackground(new java.awt.Color(153, 204, 255));
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 151, Short.MAX_VALUE)
+        lblCancelledTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCancelledTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblCancelledTitle.setText("الحجوزات الملغاة");
+
+        lblCancelledBookings.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblCancelledBookings.setForeground(new java.awt.Color(255, 255, 255));
+        lblCancelledBookings.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCancelledBookings.setText("0");
+
+        javax.swing.GroupLayout cardCancelledBookingsLayout = new javax.swing.GroupLayout(cardCancelledBookings);
+        cardCancelledBookings.setLayout(cardCancelledBookingsLayout);
+        cardCancelledBookingsLayout.setHorizontalGroup(
+            cardCancelledBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardCancelledBookingsLayout.createSequentialGroup()
+                .addContainerGap(24, Short.MAX_VALUE)
+                .addGroup(cardCancelledBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardCancelledBookingsLayout.createSequentialGroup()
+                        .addComponent(lblCancelledTitle)
+                        .addGap(23, 23, 23))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardCancelledBookingsLayout.createSequentialGroup()
+                        .addComponent(lblCancelledBookings, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(45, 45, 45))))
         );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+        cardCancelledBookingsLayout.setVerticalGroup(
+            cardCancelledBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardCancelledBookingsLayout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(lblCancelledTitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblCancelledBookings)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel4.setBackground(new java.awt.Color(0, 153, 204));
+        cardCompletedBookings.setBackground(new java.awt.Color(0, 153, 204));
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 151, Short.MAX_VALUE)
+        lblCompletedTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblCompletedTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblCompletedTitle.setText("الحجوزات المكتملة");
+
+        lblCompletedBookings.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblCompletedBookings.setForeground(new java.awt.Color(255, 255, 255));
+        lblCompletedBookings.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCompletedBookings.setText("0");
+
+        javax.swing.GroupLayout cardCompletedBookingsLayout = new javax.swing.GroupLayout(cardCompletedBookings);
+        cardCompletedBookings.setLayout(cardCompletedBookingsLayout);
+        cardCompletedBookingsLayout.setHorizontalGroup(
+            cardCompletedBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardCompletedBookingsLayout.createSequentialGroup()
+                .addGroup(cardCompletedBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(cardCompletedBookingsLayout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addComponent(lblCompletedTitle))
+                    .addGroup(cardCompletedBookingsLayout.createSequentialGroup()
+                        .addGap(47, 47, 47)
+                        .addComponent(lblCompletedBookings, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(20, Short.MAX_VALUE))
         );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
+        cardCompletedBookingsLayout.setVerticalGroup(
+            cardCompletedBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardCompletedBookingsLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(lblCompletedTitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblCompletedBookings)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jPanel5.setBackground(new java.awt.Color(0, 153, 153));
+        cardActiveBookings.setBackground(new java.awt.Color(0, 153, 153));
 
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 151, Short.MAX_VALUE)
+        lblActiveTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblActiveTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblActiveTitle.setText("الحجوزات النشطة");
+
+        lblActiveBookings.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        lblActiveBookings.setForeground(new java.awt.Color(255, 255, 255));
+        lblActiveBookings.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblActiveBookings.setText("0");
+
+        javax.swing.GroupLayout cardActiveBookingsLayout = new javax.swing.GroupLayout(cardActiveBookings);
+        cardActiveBookings.setLayout(cardActiveBookingsLayout);
+        cardActiveBookingsLayout.setHorizontalGroup(
+            cardActiveBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardActiveBookingsLayout.createSequentialGroup()
+                .addGap(23, 23, 23)
+                .addComponent(lblActiveTitle)
+                .addContainerGap(23, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, cardActiveBookingsLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblActiveBookings, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(51, 51, 51))
         );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 108, Short.MAX_VALUE)
+        cardActiveBookingsLayout.setVerticalGroup(
+            cardActiveBookingsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(cardActiveBookingsLayout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(lblActiveTitle)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblActiveBookings)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        panelMonthlyChart.setBackground(new java.awt.Color(255, 255, 255));
+        panelMonthlyChart.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        lblMonthlyChartTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblMonthlyChartTitle.setForeground(new java.awt.Color(0, 51, 102));
+        lblMonthlyChartTitle.setText("إحصائيات الحجوزات الشهرية");
+
+        javax.swing.GroupLayout panelMonthlyChartLayout = new javax.swing.GroupLayout(panelMonthlyChart);
+        panelMonthlyChart.setLayout(panelMonthlyChartLayout);
+        panelMonthlyChartLayout.setHorizontalGroup(
+            panelMonthlyChartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelMonthlyChartLayout.createSequentialGroup()
+                .addContainerGap(174, Short.MAX_VALUE)
+                .addComponent(lblMonthlyChartTitle)
+                .addContainerGap())
+        );
+        panelMonthlyChartLayout.setVerticalGroup(
+            panelMonthlyChartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelMonthlyChartLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblMonthlyChartTitle)
+                .addContainerGap(108, Short.MAX_VALUE))
+        );
+
+        panelStatusChart.setBackground(new java.awt.Color(255, 255, 255));
+        panelStatusChart.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        lblStatusChartTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblStatusChartTitle.setForeground(new java.awt.Color(0, 51, 102));
+        lblStatusChartTitle.setText("توزيع الحجوزات حسب الحالة");
+
+        javax.swing.GroupLayout panelStatusChartLayout = new javax.swing.GroupLayout(panelStatusChart);
+        panelStatusChart.setLayout(panelStatusChartLayout);
+        panelStatusChartLayout.setHorizontalGroup(
+            panelStatusChartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, panelStatusChartLayout.createSequentialGroup()
+                .addContainerGap(165, Short.MAX_VALUE)
+                .addComponent(lblStatusChartTitle)
+                .addGap(16, 16, 16))
+        );
+        panelStatusChartLayout.setVerticalGroup(
+            panelStatusChartLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelStatusChartLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblStatusChartTitle)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        lblMostUsedTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblMostUsedTitle.setForeground(new java.awt.Color(0, 51, 102));
+        lblMostUsedTitle.setText("أكثر اماكن المذاكرة استخدامًا");
+
+        tblMostUsedSpaces.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "الترتيب", "مكان المذاكرة", "عدد الحجوزات"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                true, false, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        spMostUsedSpaces.setViewportView(tblMostUsedSpaces);
+
+        btnBackHome.setBackground(new java.awt.Color(0, 102, 102));
+        btnBackHome.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnBackHome.setForeground(new java.awt.Color(255, 255, 255));
+        btnBackHome.setText("العودة الى الرئيسية");
+
+        btnExportPDF.setBackground(new java.awt.Color(0, 102, 102));
+        btnExportPDF.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnExportPDF.setForeground(new java.awt.Color(255, 255, 255));
+        btnExportPDF.setText("PDF تصدير");
+        btnExportPDF.addActionListener(this::btnExportPDFActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(spMostUsedSpaces, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(32, 32, 32)
-                        .addComponent(jButton1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(panelStatusChart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(jPanel2Layout.createSequentialGroup()
+                                        .addComponent(cardCancelledBookings, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(24, 24, 24)
+                                        .addComponent(cardCompletedBookings, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(18, 18, 18))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel6)
+                                    .addGroup(jPanel2Layout.createSequentialGroup()
+                                        .addComponent(btnGenerateReport)
+                                        .addGap(60, 60, 60)
+                                        .addComponent(txtEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(37, 37, 37)))
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jTextField2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(74, 74, 74)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel5)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(77, 77, 77)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(cardTotalBookings, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(panelMonthlyChart, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(cardActiveBookings, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cardTotalBookings, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel5)
+                                    .addComponent(txtStartDate, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(32, 32, 32)
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(cmbDateRange, javax.swing.GroupLayout.PREFERRED_SIZE, 162, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel4))))))
                 .addGap(28, 28, 28))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(lblMostUsedTitle)
+                .addGap(50, 50, 50))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(206, 206, 206)
+                .addComponent(btnBackHome)
+                .addGap(66, 66, 66)
+                .addComponent(btnExportPDF, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(14, 14, 14)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel5)
-                            .addComponent(jLabel6))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addComponent(jButton1)))
+                .addGap(14, 14, 14)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel6))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbDateRange, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtStartDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGenerateReport))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cardTotalBookings, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cardCompletedBookings, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cardCancelledBookings, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cardActiveBookings, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(panelMonthlyChart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(panelStatusChart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(lblMostUsedTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(cardTotalBookings, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(379, Short.MAX_VALUE))
+                .addComponent(spMostUsedSpaces, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 45, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBackHome)
+                    .addComponent(btnExportPDF))
+                .addGap(42, 42, 42))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -252,27 +443,31 @@ public class BookingReportsFrame extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 753, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnGenerateReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateReportActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnGenerateReportActionPerformed
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+    private void cmbDateRangeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDateRangeActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+    }//GEN-LAST:event_cmbDateRangeActionPerformed
+
+    private void btnExportPDFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportPDFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnExportPDFActionPerformed
 
     /**
      * @param args the command line arguments
@@ -300,9 +495,14 @@ public class BookingReportsFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBackHome;
+    private javax.swing.JButton btnExportPDF;
+    private javax.swing.JButton btnGenerateReport;
+    private javax.swing.JPanel cardActiveBookings;
+    private javax.swing.JPanel cardCancelledBookings;
+    private javax.swing.JPanel cardCompletedBookings;
     private javax.swing.JPanel cardTotalBookings;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<String> cmbDateRange;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -311,12 +511,22 @@ public class BookingReportsFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JLabel lblActiveBookings;
+    private javax.swing.JLabel lblActiveTitle;
+    private javax.swing.JLabel lblCancelledBookings;
+    private javax.swing.JLabel lblCancelledTitle;
+    private javax.swing.JLabel lblCompletedBookings;
+    private javax.swing.JLabel lblCompletedTitle;
+    private javax.swing.JLabel lblMonthlyChartTitle;
+    private javax.swing.JLabel lblMostUsedTitle;
+    private javax.swing.JLabel lblStatusChartTitle;
     private javax.swing.JLabel lblTotalBookings;
     private javax.swing.JLabel lblTotalTitle;
+    private javax.swing.JPanel panelMonthlyChart;
+    private javax.swing.JPanel panelStatusChart;
+    private javax.swing.JScrollPane spMostUsedSpaces;
+    private javax.swing.JTable tblMostUsedSpaces;
+    private javax.swing.JTextField txtEndDate;
+    private javax.swing.JTextField txtStartDate;
     // End of variables declaration//GEN-END:variables
 }
